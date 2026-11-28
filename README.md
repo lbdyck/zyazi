@@ -37,26 +37,43 @@ A lightweight, zero-dependency, Yazi-inspired terminal file manager written in P
 
 ## Installation
 
-1. Copy `zosyazi.py` to a directory in your `PATH` (for example, `~/bin/zosyazi.py` or `/usr/local/bin/zosyazi`).
-2. Tag the file as ASCII (if transferred from Windows/Linux) and make it executable:
+Install the published package from PyPI:
 
-   ```sh
-   chtag -tc ISO8859-1 zosyazi.py
-   chmod +x zosyazi.py
-   ```
+```sh
+python3 -m pip install zosyazi
+```
 
-3. *(Optional)* Install the manpage:
+This installs the `zosyazi` command and the `zosyazi` manpage:
 
-   ```sh
-   cp zosyazi.1 /usr/local/man/man1/
-   ```
+```sh
+zosyazi --help
+zosyazi --version
+man zosyazi
+```
+
+To install from a source checkout:
+
+```sh
+python3 -m pip install .
+```
+
+Alternatively, run directly from a checkout. Tag the file as ASCII (if transferred from Windows/Linux) and make it executable:
+
+```sh
+chtag -tc ISO8859-1 zosyazi.py
+chmod +x zosyazi.py
+./zosyazi.py
+```
+
+The manpage is also available in the repository as [`zosyazi.1`](zosyazi.1).
 
 ---
 
 ## Usage
 
 ```sh
-zosyazi.py [OPTIONS] [PATH]
+zosyazi [OPTIONS] [PATH]
+python3 zosyazi.py [OPTIONS] [PATH]
 ```
 
 ### CLI Options
