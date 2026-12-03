@@ -57,6 +57,17 @@ To install from a source checkout:
 python3 -m pip install .
 ```
 
+To install directly without pip:
+
+```sh
+python3 install.py --prefix /usr/local
+```
+
+The installer copies the executable to `bin/zosyazi` and the manpage to
+`share/man/man1/zosyazi.1` under the prefix. The prefix must be absolute; it
+defaults to `$PREFIX` or `/usr/local`. Installed files are tagged as
+ISO8859-1 when `chtag` is available.
+
 Alternatively, run directly from a checkout. Tag the file as ASCII (if transferred from Windows/Linux) and make it executable:
 
 ```sh
