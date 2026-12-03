@@ -1,11 +1,11 @@
-.TH ZOSYAZI 1 "20 November 2026" "zosyazi 1.1.5" "User Commands"
+.TH ZYAZI 1 "20 November 2026" "zyazi 1.1.5" "User Commands"
 .SH NAME
-zosyazi \- lightweight, Yazi-inspired terminal file manager for z/OS UNIX
+zyazi \- lightweight, Yazi-inspired terminal file manager for z/OS UNIX
 .SH SYNOPSIS
-.B zosyazi.py
+.B zyazi.py
 [\fIOPTIONS\fR] [\fIPATH\fR]
 .SH DESCRIPTION
-.B zosyazi
+.B zyazi
 is a zero-dependency Python 3 terminal file manager built for z/OS UNIX
 (IBM Open Enterprise SDK for Python) using the standard \fBcurses\fR library.
 It provides a three-column Miller layout (parent directory, current directory,
@@ -34,11 +34,11 @@ Display the version number and exit.
 Display command-line usage help and exit.
 .SH ENVIRONMENT
 .TP
-.B ZOSYAZI_DSFS
+.B ZYAZI_DSFS
 Override the default DSFS mount point (default: \fB/dsfs\fR).
 .TP
 .B EDITOR
-External editor launched when pressing \fBe\fR. If unset, \fBzosyazi\fR
+External editor launched when pressing \fBe\fR. If unset, \fBzyazi\fR
 prefers ASCII-native editors (\fBvim\fR, \fBnano\fR) over EBCDIC
 \fB/bin/vi\fR to avoid garbling ASCII SSH terminals.
 .TP
@@ -134,7 +134,7 @@ Return to directory view.
 .SS General
 .TP
 .B q
-Quit \fBzosyazi\fR. Escape clears an active filter; otherwise it quits.
+Quit \fBzyazi\fR. Escape clears an active filter; otherwise it quits.
 .TP
 .BR F1 ", " ?
 Open or close the colored, scrollable interactive tutorial.
@@ -146,7 +146,7 @@ Press Enter to accept or Escape to cancel. The browser footer shows common navig
 the help key.
 
 .SH Z/OS & DSFS INTEGRATION
-.B zosyazi
+.B zyazi
 includes custom handling for z/OS specific concepts:
 .IP \(bu 2
 \fB/dsfs Awareness:\fR Prevents realpath resolution from breaking virtual HLQ directories
@@ -169,49 +169,49 @@ following POSIX-compatible wrapper function to \fB~/.profile\fR,
 .PP
 .nf
 yy() {
-    _zosyazi_tmp="$(mktemp -t zosyazi-cwd.XXXXXX)"
-    zosyazi.py --cwd-file="$_zosyazi_tmp" "$@"
-    if [ -f "$_zosyazi_tmp" ]; then
-        _zosyazi_dir="$(cat -- "$_zosyazi_tmp")"
-        rm -f -- "$_zosyazi_tmp"
-        if [ -n "$_zosyazi_dir" ] && [ -d "$_zosyazi_dir" ] && [ "$_zosyazi_dir" != "$PWD" ]; then
-            cd -- "$_zosyazi_dir"
+    _zyazi_tmp="$(mktemp -t zyazi-cwd.XXXXXX)"
+    zyazi.py --cwd-file="$_zyazi_tmp" "$@"
+    if [ -f "$_zyazi_tmp" ]; then
+        _zyazi_dir="$(cat -- "$_zyazi_tmp")"
+        rm -f -- "$_zyazi_tmp"
+        if [ -n "$_zyazi_dir" ] && [ -d "$_zyazi_dir" ] && [ "$_zyazi_dir" != "$PWD" ]; then
+            cd -- "$_zyazi_dir"
         fi
     fi
-    unset _zosyazi_tmp _zosyazi_dir
+    unset _zyazi_tmp _zyazi_dir
 }
 .fi
 .SH EXAMPLES
 .PP
 Open the current working directory:
 .nf
-    zosyazi.py
+    zyazi.py
 .fi
 .PP
 Open a specific directory or pre-select a file:
 .nf
-    zosyazi.py ~/projects/zosyazi
-    zosyazi.py ~/.profile
+    zyazi.py ~/projects/zyazi
+    zyazi.py ~/.profile
 .fi
 .PP
 Browse all MVS datasets under an HLQ in text mode:
 .nf
-    zosyazi.py /dsfs/txt/lbdyck
+    zyazi.py /dsfs/txt/lbdyck
 .fi
 .PP
 Auto-filter an HLQ to datasets starting with a qualifier (LBDYCK.TEST.*):
 .nf
-    zosyazi.py /dsfs/txt/lbdyck/test
+    zyazi.py /dsfs/txt/lbdyck/test
 .fi
 .PP
 Open a specific PDS directly to browse its members:
 .nf
-    zosyazi.py /dsfs/txt/lbdyck/test.pds
+    zyazi.py /dsfs/txt/lbdyck/test.pds
 .fi
 .PP
 Inspect datasets in binary mode (Hex + ASCII preview and viewer):
 .nf
-    zosyazi.py /dsfs/bin/lbdyck
+    zyazi.py /dsfs/bin/lbdyck
 .fi
 .PP
 Launch with shell cd-on-exit integration:

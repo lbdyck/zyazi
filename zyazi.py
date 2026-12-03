@@ -2,7 +2,7 @@
 "exec" "python3" "$0" "$@"
 # SPDX-License-Identifier: MIT
 """
-zosyazi.py - A lightweight, zero-dependency Yazi-inspired terminal file manager
+zyazi.py - A lightweight, zero-dependency Yazi-inspired terminal file manager
 for z/OS UNIX (IBM Open Enterprise SDK for Python).
 
 MIT License
@@ -41,7 +41,7 @@ import time
 from pathlib import Path
 
 __version__ = "1.1.5"
-DSFS_ROOT = os.environ.get("ZOSYAZI_DSFS", "/dsfs").rstrip("/")
+DSFS_ROOT = os.environ.get("ZYAZI_DSFS", "/dsfs").rstrip("/")
 
 
 def is_dsfs_path(path: Path) -> bool:
@@ -370,7 +370,7 @@ def safe_addstr(stdscr, y: int, x: int, text: str, attr: int = 0, max_w: int = N
         pass
 
 
-class ZosYazi:
+class Zyazi:
     def __init__(
         self,
         stdscr,
@@ -710,7 +710,7 @@ class ZosYazi:
             pass
 
         badge_str = (" " + " ".join(badges)) if badges else ""
-        header = f" zosyazi v{__version__} | {self.cwd}{badge_str}"
+        header = f" zyazi v{__version__} | {self.cwd}{badge_str}"
         safe_addstr(self.stdscr, 0, 0, header.ljust(w), curses.color_pair(5) | curses.A_BOLD)
 
         body_h = h - 2
@@ -1000,7 +1000,7 @@ class ZosYazi:
             h, w = self.stdscr.getmaxyx()
             body_h = max(1, h - 2)
 
-            title = f" zosyazi v{__version__} Interactive Tutorial (F1) "
+            title = f" zyazi v{__version__} Interactive Tutorial (F1) "
             safe_addstr(self.stdscr, 0, 0, title.ljust(w), curses.color_pair(5) | curses.A_BOLD)
 
             visible = content[offset : offset + body_h]
@@ -1243,7 +1243,7 @@ class ZosYazi:
         try:
             print(f"\n--- Executing: {cmd_str} ---\n")
             subprocess.run(cmd_str, shell=True, cwd=str(self.cwd))
-            print("\n--- Press Enter to return to zosyazi ---")
+            print("\n--- Press Enter to return to zyazi ---")
             input()
         finally:
             curses.reset_prog_mode()
@@ -1569,7 +1569,7 @@ class ZosYazi:
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="zosyazi - Yazi-inspired terminal file manager for z/OS UNIX."
+        description="zyazi - Yazi-inspired terminal file manager for z/OS UNIX."
     )
     parser.add_argument(
         "path",
@@ -1610,7 +1610,7 @@ def main():
             initial_select = None
             initial_filter_prefix = True
         else:
-            print(f"zosyazi: path not found: {target}", file=sys.stderr)
+            print(f"zyazi: path not found: {target}", file=sys.stderr)
             sys.exit(1)
     elif safe_is_dir(target):
         start_dir = target
@@ -1620,7 +1620,7 @@ def main():
         initial_select = target.name
 
     curses.wrapper(
-        lambda stdscr: ZosYazi(
+        lambda stdscr: Zyazi(
             stdscr,
             start_dir,
             cwd_file=args.cwd_file,

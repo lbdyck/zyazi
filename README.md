@@ -1,11 +1,11 @@
-# zosyazi
+# zyazi
 
 **Version:** 1.1.5
 **License:** MIT
 
 A lightweight, zero-dependency, Yazi-inspired terminal file manager written in Python 3 for **z/OS UNIX** (IBM Open Enterprise SDK for Python).
 
-`zosyazi` brings a three-column Miller layout, Vim-style navigation, Git status badges, an interactive `chtag` tag editor, batch JCL submission, and native **z/OS `/dsfs` (Data Set File System)** awareness to z/OS UNIX using only the Python standard library (`curses`).
+`zyazi` brings a three-column Miller layout, Vim-style navigation, Git status badges, an interactive `chtag` tag editor, batch JCL submission, and native **z/OS `/dsfs` (Data Set File System)** awareness to z/OS UNIX using only the Python standard library (`curses`).
 
 ---
 
@@ -40,15 +40,15 @@ A lightweight, zero-dependency, Yazi-inspired terminal file manager written in P
 Install the published package from PyPI:
 
 ```sh
-python3 -m pip install zosyazi
+python3 -m pip install zyazi
 ```
 
-This installs the `zosyazi` command and the `zosyazi` manpage:
+This installs the `zyazi` command and the `zyazi` manpage:
 
 ```sh
-zosyazi --help
-zosyazi --version
-man zosyazi
+zyazi --help
+zyazi --version
+man zyazi
 ```
 
 To install from a source checkout:
@@ -63,28 +63,28 @@ To install directly without pip:
 python3 install.py --prefix /usr/local
 ```
 
-The installer copies the executable to `bin/zosyazi` and the manpage to
-`share/man/man1/zosyazi.1` under the prefix. The prefix must be absolute; it
+The installer copies the executable to `bin/zyazi` and the manpage to
+`share/man/man1/zyazi.1` under the prefix. The prefix must be absolute; it
 defaults to `$PREFIX` or `/usr/local`. Installed files are tagged as
 ISO8859-1 when `chtag` is available.
 
 Alternatively, run directly from a checkout. Tag the file as ASCII (if transferred from Windows/Linux) and make it executable:
 
 ```sh
-chtag -tc ISO8859-1 zosyazi.py
-chmod +x zosyazi.py
-./zosyazi.py
+chtag -tc ISO8859-1 zyazi.py
+chmod +x zyazi.py
+./zyazi.py
 ```
 
-The manpage is also available in the repository as [`zosyazi.1`](zosyazi.1).
+The manpage is also available in the repository as [`zyazi.1`](zyazi.1).
 
 ---
 
 ## Usage
 
 ```sh
-zosyazi [OPTIONS] [PATH]
-python3 zosyazi.py [OPTIONS] [PATH]
+zyazi [OPTIONS] [PATH]
+python3 zyazi.py [OPTIONS] [PATH]
 ```
 
 ### CLI Options
@@ -100,8 +100,8 @@ python3 zosyazi.py [OPTIONS] [PATH]
 
 | Variable | Description |
 | --- | --- |
-| `ZOSYAZI_DSFS` | Override the default DSFS mount point (default: `/dsfs`). |
-| `EDITOR` | External editor launched when pressing `e`. If unset, `zosyazi` prefers ASCII-native `vim` or `nano` over EBCDIC `/bin/vi`. |
+| `ZYAZI_DSFS` | Override the default DSFS mount point (default: `/dsfs`). |
+| `EDITOR` | External editor launched when pressing `e`. If unset, `zyazi` prefers ASCII-native `vim` or `nano` over EBCDIC `/bin/vi`. |
 
 ---
 
@@ -111,34 +111,34 @@ python3 zosyazi.py [OPTIONS] [PATH]
 
 ```sh
 # Open the current working directory
-zosyazi.py
+zyazi.py
 
 # Open a specific directory
-zosyazi.py ~/projects/zosyazi
+zyazi.py ~/projects/zyazi
 
 # Open a file's parent directory with that file pre-selected
-zosyazi.py ~/.profile
+zyazi.py ~/.profile
 ```
 
 ### Browsing MVS Datasets via `/dsfs`
 
 ```sh
 # Browse all datasets under an HLQ in text mode
-zosyazi.py /dsfs/txt/lbdyck
+zyazi.py /dsfs/txt/lbdyck
 
 # Auto-filter an HLQ to datasets starting with a qualifier (e.g., LBDYCK.TEST.*)
-zosyazi.py /dsfs/txt/lbdyck/test
+zyazi.py /dsfs/txt/lbdyck/test
 
 # Open a specific PDS directly to browse its members
-zosyazi.py /dsfs/txt/lbdyck/test.pds
+zyazi.py /dsfs/txt/lbdyck/test.pds
 
 # Inspect datasets in binary mode (formatted Hex + ASCII preview and viewer)
-zosyazi.py /dsfs/bin/lbdyck
+zyazi.py /dsfs/bin/lbdyck
 ```
 
-### Interactive Workflows Inside `zosyazi`
+### Interactive Workflows Inside `zyazi`
 
-* **Jump to a `/dsfs` qualifier on the fly:** Press `c`, type `/dsfs/txt/lbdyck/test`, and press `Enter`. `zosyazi` opens `/dsfs/txt/lbdyck` with `[filter:test.*]` active. Press `Esc` to clear the filter and see the full HLQ.
+* **Jump to a `/dsfs` qualifier on the fly:** Press `c`, type `/dsfs/txt/lbdyck/test`, and press `Enter`. `zyazi` opens `/dsfs/txt/lbdyck` with `[filter:test.*]` active. Press `Esc` to clear the filter and see the full HLQ.
 * **Fix an unreadable file tag:** Highlight the file, press `T`, and choose `1` (`ISO8859-1`), `2` (`IBM-1047`), `3` (`UTF-8`), `4` (remove tag), or `5` (custom CCSID). The preview pane refreshes immediately.
 * **Submit JCL to JES:** Highlight any `.jcl`, `.cntl`, or `.job` file, press `!` or `X`, and answer `y` to submit it via `/bin/submit`.
 * **Run a shell command on the highlighted file:** Press `!`, then enter a command using `%f` (filename) or `%F` (full path), such as `ls -laT %f` or `iconv -f IBM-1047 -t ISO8859-1 %f`.
@@ -147,22 +147,22 @@ zosyazi.py /dsfs/bin/lbdyck
 
 ## Shell Integration (`cd` on Exit)
 
-By default, a child process cannot change your parent shell's working directory. Using `--cwd-file`, you can wrap `zosyazi.py` in a shell function so your shell automatically `cd`s to the last directory you visited when you quit.
+By default, a child process cannot change your parent shell's working directory. Using `--cwd-file`, you can wrap `zyazi.py` in a shell function so your shell automatically `cd`s to the last directory you visited when you quit.
 
 Add the following POSIX-compatible function to your `~/.profile`, `~/.bashrc`, or `~/.zshrc` (works in z/OS `/bin/sh`, `bash`, and `zsh`):
 
 ```sh
 yy() {
-    _zosyazi_tmp="$(mktemp -t zosyazi-cwd.XXXXXX)"
-    zosyazi.py --cwd-file="$_zosyazi_tmp" "$@"
-    if [ -f "$_zosyazi_tmp" ]; then
-        _zosyazi_dir="$(cat -- "$_zosyazi_tmp")"
-        rm -f -- "$_zosyazi_tmp"
-        if [ -n "$_zosyazi_dir" ] && [ -d "$_zosyazi_dir" ] && [ "$_zosyazi_dir" != "$PWD" ]; then
-            cd -- "$_zosyazi_dir"
+    _zyazi_tmp="$(mktemp -t zyazi-cwd.XXXXXX)"
+    zyazi.py --cwd-file="$_zyazi_tmp" "$@"
+    if [ -f "$_zyazi_tmp" ]; then
+        _zyazi_dir="$(cat -- "$_zyazi_tmp")"
+        rm -f -- "$_zyazi_tmp"
+        if [ -n "$_zyazi_dir" ] && [ -d "$_zyazi_dir" ] && [ "$_zyazi_dir" != "$PWD" ]; then
+            cd -- "$_zyazi_dir"
         fi
     fi
-    unset _zosyazi_tmp _zosyazi_dir
+    unset _zyazi_tmp _zyazi_dir
 }
 ```
 
@@ -227,7 +227,7 @@ yy /dsfs/txt/lbdyck
 
 | Key | Action |
 | --- | --- |
-| `q` | Quit `zosyazi` |
+| `q` | Quit `zyazi` |
 | `F1` / `?` | Toggle interactive tutorial |
 
 Prompts support cursor movement, Home/End, Backspace/Delete, and Ctrl-U to clear.
@@ -239,4 +239,4 @@ press `Esc` from the browser to clear an active filter.
 ## Documentation & Changes
 
 * See [`Changes.md`](Changes.md) for full version history.
-* See `man zosyazi` or [`zosyazi.1`](zosyazi.1) for the manual page.
+* See `man zyazi` or [`zyazi.1`](zyazi.1) for the manual page.

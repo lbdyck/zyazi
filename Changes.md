@@ -1,6 +1,6 @@
-# Changes in zosyazi
+# Changes in zyazi
 
-All notable changes to `zosyazi` are documented in this file.
+All notable changes to `zyazi` are documented in this file.
 
 ---
 
@@ -61,7 +61,7 @@ All notable changes to `zosyazi` are documented in this file.
 - **Directory Tag Batching:** Batch-caches `ls -T` file tags for the entire directory during `refresh_dir` to dramatically reduce `fork()` / `exec()` subprocess overhead on z/OS USS.
 
 ### Changed
-- Removed embedded change history from `zosyazi.py` source header into dedicated `Changes.md`.
+- Removed embedded change history from `zyazi.py` source header into dedicated `Changes.md`.
 - Updated version constant to `1.1.0`.
 
 ---

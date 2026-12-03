@@ -1,4 +1,4 @@
-"""Install zosyazi without a package manager."""
+"""Install zyazi without a package manager."""
 
 from __future__ import annotations
 
@@ -20,11 +20,11 @@ def install(prefix: Path) -> None:
     bin_dir.mkdir(parents=True, exist_ok=True)
     man_dir.mkdir(parents=True, exist_ok=True)
 
-    executable = bin_dir / "zosyazi"
-    manpage = man_dir / "zosyazi.1"
-    shutil.copyfile(source / "zosyazi.py", executable)
+    executable = bin_dir / "zyazi"
+    manpage = man_dir / "zyazi.1"
+    shutil.copyfile(source / "zyazi.py", executable)
     executable.chmod(0o755)
-    shutil.copyfile(source / "zosyazi.1", manpage)
+    shutil.copyfile(source / "zyazi.1", manpage)
     manpage.chmod(0o644)
 
     chtag = shutil.which("chtag")
@@ -37,11 +37,11 @@ def install(prefix: Path) -> None:
                 check=True,
             )
 
-    print(f"Installed zosyazi under {prefix}")
+    print(f"Installed zyazi under {prefix}")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Install zosyazi without pip")
+    parser = argparse.ArgumentParser(description="Install zyazi without pip")
     parser.add_argument(
         "--prefix",
         default=os.environ.get("PREFIX", "/usr/local"),
